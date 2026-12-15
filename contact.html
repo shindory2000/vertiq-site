@@ -63,9 +63,9 @@
 
     <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
 
-    <form id="contact-form" class="form-grid" action="https://formspree.io/f/xrpkgvpk" method="post" style="margin-top:34px">
+    <form id="contact-form" class="form-grid" action="https://formsubmit.co/sosuke103199@icloud.com" method="post" style="margin-top:34px">
       <input type="hidden" name="_subject" value="【お問い合わせ】VERTIQウェブサイト">
-      <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="field">
         <label>お客様区分<span class="req">必須</span></label>
         <div class="radio-row">
@@ -119,7 +119,7 @@
 
 <script>
 (function () {
-  var ENDPOINT   = "https://formspree.io/f/xrpkgvpk";
+  var ENDPOINT   = "https://formsubmit.co/ajax/sosuke103199@icloud.com";
   var CONTACT_TO = "";
 
   var form = document.getElementById("contact-form");
@@ -151,10 +151,6 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (typeof form.reportValidity === "function" && !form.reportValidity()) return;
-
-    /* 送信先が決まるまで送信しない */
-    show("ng", "現在、フォームからの送信は準備中です。恐れ入りますが、しばらくしてからお試しください。");
-    return;
 
     /* 送信サービスが未設定のときは、メールソフトを起動する方式で動かす */
     if (!ENDPOINT) {
