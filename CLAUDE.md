@@ -9,7 +9,7 @@
 4. CSS や画像を直したら、読み込みの `?v=` の数字を上げる（古い表示が残らないように）
 
 ## 決まり
-- `CNAME`（vertiq.jp）、`.nojekyll`、`robots.txt`、`sitemap.xml` は消さない。ページを足したら sitemap.xml に1行足す
+- `CNAME`（vertiq.jp）、`.nojekyll`、`robots.txt`、`sitemap.xml`、`googled399ed801bd6eabf.html`（Google Search Console の所有確認）は消さない。ページを足したら sitemap.xml に1行足す
 - 各ページの `<title>`、description、canonical、og は、そのページの内容に合わせる。canonical は `https://vertiq.jp/ページ名.html`
 - 代表者、所在地、資本金など会社の事実は、依頼された値だけを使う。作らない
 
