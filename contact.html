@@ -108,7 +108,8 @@
         <label for="message">お問い合わせ内容<span class="req">必須</span></label>
         <textarea id="message" name="お問い合わせ内容" required placeholder="土地の所在地・面積、案件の概要など、わかる範囲でご記入ください。"></textarea>
       </div>
-      <p class="form-note">ボタンを押すとメールアプリが開き、入力内容が本文に入ります。そのままメールを送信してください。内容を確認のうえ、折り返しご連絡いたします。<br>
+      <p class="form-note">ボタンを押すとメールアプリが開き、入力内容が本文に入ります。メールアプリの「送信」を押すまで、お問い合わせは届きません。<br>
+      メールアプリが開かない場合は、sosuke103199@icloud.com 宛にメールをお送りください。<br>
       ご入力いただいた個人情報は、お問い合わせへの回答およびご連絡の目的にのみ利用し、ご本人の同意なく第三者に提供することはありません。</p>
       <div><button class="btn btn--green" id="form-submit" type="submit">メールを作成する　→</button></div>
     </form>
@@ -122,7 +123,7 @@
   var form = document.getElementById("contact-form");
   if (!form) return;
   var statusEl = document.getElementById("form-status");
-  var NL = String.fromCharCode(10);
+  var NL = String.fromCharCode(13, 10);
 
   function val(id) {
     var el = document.getElementById(id);
@@ -158,7 +159,7 @@
       "電話番号：" + (val("tel") || "（未入力）"),
       "",
       "【お問い合わせ内容】",
-      val("message"),
+      val("message").split(String.fromCharCode(10)).join(NL),
       "",
       "------------------------------",
       "VERTIQ ウェブサイトのお問い合わせフォームより送信"
@@ -166,7 +167,7 @@
     window.location.href = "mailto:" + CONTACT_TO +
       "?subject=" + encodeURIComponent(subject()) +
       "&body=" + encodeURIComponent(body);
-    show("ok", "メールアプリが開きます。内容を確認して送信してください。開かない場合は、お手数ですが " + CONTACT_TO + " 宛にメールをお送りください。");
+    show("ok", "メールアプリで「送信」を押すと届きます。まだ送信は完了していません。アプリが開かない場合は、お手数ですが " + CONTACT_TO + " 宛にメールをお送りください。");
     if (statusEl.scrollIntoView) statusEl.scrollIntoView({ block: "center", behavior: "smooth" });
   });
 })();
