@@ -20,11 +20,11 @@
 <body>
 <header class="site-header">
   <div class="shell site-header__in">
-    <a class="brand" href="index.html">
+    <a class="brand" href="./">
       <img class="brand__mark" src="images/logo-mark.png" alt="" width="364" height="288"><img class="brand__type" src="images/logo-type.png" alt="VERTIQ" width="716" height="159">
     </a>
     <nav class="gnav">
-        <a href="index.html">トップ</a>
+        <a href="./">トップ</a>
         <a href="about.html">会社情報</a>
         <a href="business.html">事業内容</a>
         <a href="partner.html">パートナー様募集</a>
@@ -37,7 +37,7 @@
   </div>
   <nav class="drawer" id="drawer">
     <ul>
-        <li><a href="index.html">トップ</a></li>
+        <li><a href="./">トップ</a></li>
         <li><a href="about.html">会社情報</a></li>
         <li><a href="business.html">事業内容</a></li>
         <li><a href="partner.html">パートナー様募集</a></li>
@@ -55,17 +55,15 @@
     <p class="en">Contact</p>
   </div>
 </section>
-<div class="shell"><p class="crumbs"><a href="index.html">トップ</a>　/　お問い合わせ</p></div>
+<div class="shell"><p class="crumbs"><a href="./">トップ</a>　/　お問い合わせ</p></div>
 
 <section class="section" style="padding-top:12px">
   <div class="shell" style="max-width:840px">
-    <p class="lead">下記フォームに必要事項をご入力のうえ、送信してください。内容を確認のうえ、担当者より折り返しご連絡いたします。</p>
+    <p class="lead">下記フォームに必要事項をご入力のうえ、ボタンを押してメールを送信してください。内容を確認のうえ、担当者より折り返しご連絡いたします。</p>
 
     <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
 
-    <form id="contact-form" class="form-grid" action="https://formsubmit.co/sosuke103199@icloud.com" method="post" style="margin-top:34px">
-      <input type="hidden" name="_subject" value="【お問い合わせ】VERTIQウェブサイト">
-      <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <form id="contact-form" class="form-grid" action="mailto:sosuke103199@icloud.com" method="post" enctype="text/plain" style="margin-top:34px">
       <div class="field">
         <label>お客様区分<span class="req">必須</span></label>
         <div class="radio-row">
@@ -110,22 +108,20 @@
         <label for="message">お問い合わせ内容<span class="req">必須</span></label>
         <textarea id="message" name="お問い合わせ内容" required placeholder="土地の所在地・面積、案件の概要など、わかる範囲でご記入ください。"></textarea>
       </div>
-      <p class="form-note">送信ボタンを押すと、入力内容がそのまま担当者宛に送信されます。内容を確認のうえ、折り返しご連絡いたします。<br>
+      <p class="form-note">ボタンを押すとメールアプリが開き、入力内容が本文に入ります。そのままメールを送信してください。内容を確認のうえ、折り返しご連絡いたします。<br>
       ご入力いただいた個人情報は、お問い合わせへの回答およびご連絡の目的にのみ利用し、ご本人の同意なく第三者に提供することはありません。</p>
-      <div><button class="btn btn--green" id="form-submit" type="submit">送信する　→</button></div>
+      <div><button class="btn btn--green" id="form-submit" type="submit">メールを作成する　→</button></div>
     </form>
   </div>
 </section>
 
 <script>
 (function () {
-  var ENDPOINT   = "https://formsubmit.co/ajax/sosuke103199@icloud.com";
-  var CONTACT_TO = "";
+  var CONTACT_TO = "sosuke103199@icloud.com";
 
   var form = document.getElementById("contact-form");
   if (!form) return;
   var statusEl = document.getElementById("form-status");
-  var btn = document.getElementById("form-submit");
   var NL = String.fromCharCode(10);
 
   function val(id) {
@@ -152,58 +148,33 @@
     e.preventDefault();
     if (typeof form.reportValidity === "function" && !form.reportValidity()) return;
 
-    /* 送信サービスが未設定のときは、メールソフトを起動する方式で動かす */
-    if (!ENDPOINT) {
-      var body = [
-        "お問い合わせ種別：" + val("type"),
-        "お客様区分：" + radio("お客様区分"),
-        "会社名：" + (val("company") || "（未入力）"),
-        "部署・役職：" + (val("dept") || "（未入力）"),
-        "お名前：" + val("name"),
-        "メールアドレス：" + val("email"),
-        "電話番号：" + (val("tel") || "（未入力）"),
-        "",
-        "【お問い合わせ内容】",
-        val("message"),
-        "",
-        "------------------------------",
-        "VERTIQ ウェブサイトのお問い合わせフォームより送信"
-      ].join(NL);
-      window.location.href = "mailto:" + CONTACT_TO +
-        "?subject=" + encodeURIComponent(subject()) +
-        "&body=" + encodeURIComponent(body);
-      return;
-    }
-
-    var subj = form.querySelector('input[name="_subject"]');
-    if (subj) subj.value = subject();
-
-    var label = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = "送信中…";
-    statusEl.hidden = true;
-
-    fetch(ENDPOINT, {
-      method: "POST",
-      body: new FormData(form),
-      headers: { "Accept": "application/json" }
-    }).then(function (res) {
-      if (!res.ok) throw new Error("status " + res.status);
-      form.hidden = true;
-      show("ok", "お問い合わせありがとうございます。内容を確認のうえ、担当者より折り返しご連絡いたします。");
-      if (statusEl.scrollIntoView) statusEl.scrollIntoView({ block: "center", behavior: "smooth" });
-    }).catch(function () {
-      btn.disabled = false;
-      btn.textContent = label;
-      show("ng", "送信できませんでした。通信環境をご確認のうえ、お手数ですがもう一度お試しください。");
-    });
+    var body = [
+      "お問い合わせ種別：" + val("type"),
+      "お客様区分：" + radio("お客様区分"),
+      "会社名：" + (val("company") || "（未入力）"),
+      "部署・役職：" + (val("dept") || "（未入力）"),
+      "お名前：" + val("name"),
+      "メールアドレス：" + val("email"),
+      "電話番号：" + (val("tel") || "（未入力）"),
+      "",
+      "【お問い合わせ内容】",
+      val("message"),
+      "",
+      "------------------------------",
+      "VERTIQ ウェブサイトのお問い合わせフォームより送信"
+    ].join(NL);
+    window.location.href = "mailto:" + CONTACT_TO +
+      "?subject=" + encodeURIComponent(subject()) +
+      "&body=" + encodeURIComponent(body);
+    show("ok", "メールアプリが開きます。内容を確認して送信してください。開かない場合は、お手数ですが " + CONTACT_TO + " 宛にメールをお送りください。");
+    if (statusEl.scrollIntoView) statusEl.scrollIntoView({ block: "center", behavior: "smooth" });
   });
 })();
 </script>
 <footer class="site-footer">
   <div class="shell site-footer__in">
     <div>
-      <a class="brand brand--light" href="index.html">
+      <a class="brand brand--light" href="./">
         <img class="brand__mark" src="images/logo-mark.png" alt="" width="364" height="288"><img class="brand__type" src="images/logo-type.png" alt="VERTIQ" width="716" height="159">
       </a>
     </div>
